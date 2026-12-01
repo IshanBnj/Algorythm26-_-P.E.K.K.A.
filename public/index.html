@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FreelanceFlow — Freelance work, with a clear path to payday</title>
+  <meta name="description" content="FreelanceFlow — Milestone-based freelance project management. Publish, propose, deliver, approve. Simulated payments." />
+  <meta name="theme-color" content="#F4F6FB" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0B0F14" media="(prefers-color-scheme: dark)" />
+  <meta property="og:title" content="FreelanceFlow" />
+  <meta property="og:description" content="Freelance projects, milestones, and contracts — all in one flow." />
+  <meta property="og:type" content="website" />
+  <!-- Add once deployed (needs an absolute URL): <meta property="og:image" content="https://your-site/og.png" /> -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B0F14'/%3E%3Ccircle cx='24' cy='24' r='4' fill='%23D4F53C'/%3E%3Ctext x='8' y='22' font-family='system-ui' font-weight='800' font-size='16' fill='%23FFFFFF'%3EF%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=2" />
+  <script src="theme-init.js"></script>
+  <script src="app.js?v=2" defer></script>
+  <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body>
+<a href="#" class="skip-link" data-scroll="main-content">Skip to content</a>
+<div data-js="toast-container" class="toast-container" role="status" aria-live="polite" aria-atomic="true"></div>
+<div data-js="banner-wake" class="banner banner-wake" role="status" hidden>Waking the server up (free hosting, can take up to a minute)…</div>
+<div data-js="banner-offline" class="banner banner-offline" role="alert" hidden>You appear to be offline. Retrying…</div>
+
+<!-- ================== LANDING ================== -->
+<div data-js="landing-view">
+  <header class="site-header" data-js="site-header">
+    <a href="#/" class="brand"><span class="brand-mark">FreelanceFlow<span class="dot-lime">.</span></span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="#/" data-scroll="how" class="nav-link">How it works</a>
+      <a href="#/" data-scroll="freelancers" class="nav-link">For Freelancers</a>
+      <a href="#/" data-scroll="clients" class="nav-link">For Clients</a>
+      <a href="#/" data-scroll="contracts" class="nav-link">Contracts</a>
+      <a href="#/" data-scroll="faq" class="nav-link">FAQ</a>
+    </nav>
+    <div class="header-actions">
+      <button type="button" data-js="theme-toggle" class="icon-btn theme-toggle" aria-label="Toggle theme">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12zm0-2V8a4 4 0 0 1 0 8z"/></svg>
+      </button>
+      <a href="#/login" class="btn-text" data-js="login-link">Log in</a>
+      <a href="#/signup" class="btn btn-primary">Sign up</a>
+      <button type="button" class="icon-btn mobile-menu-toggle" data-js="mobile-menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span class="hamburger"></span>
+      </button>
+    </div>
+  </header>
+  <nav id="mobile-menu" class="mobile-menu" aria-label="Mobile" hidden>
+    <a href="#/" data-scroll="how">How it works</a>
+    <a href="#/" data-scroll="freelancers">For Freelancers</a>
+    <a href="#/" data-scroll="clients">For Clients</a>
+    <a href="#/" data-scroll="contracts">Contracts</a>
+    <a href="#/" data-scroll="faq">FAQ</a>
+  </nav>
+
+  <main id="main-content" tabindex="-1">
+  <section class="hero" id="hero">
+    <div class="hero-bg" aria-hidden="true">
+      <svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" class="hero-svg" focusable="false">
+        <defs>
+          <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#2F5BFF" stop-opacity="0.35"/>
+            <stop offset="100%" stop-color="#2F5BFF" stop-opacity="0"/>
+          </radialGradient>
+          <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#FFFFFF" opacity="0.06"/></pattern>
+        </defs>
+        <rect width="1200" height="700" fill="url(#dots)"/>
+        <circle cx="1000" cy="150" r="380" fill="url(#glow)"/>
+    
+        <g transform="translate(940,300)" opacity="0.5">
+          <rect width="200" height="130" rx="14" fill="#0B0F14" stroke="#2F5BFF" stroke-width="1"/>
+          <text x="16" y="26" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800" fill="#FFFFFF">PROPOSAL</text>
+          <text x="16" y="48" font-family="JetBrains Mono, monospace" font-size="10" fill="#A8B3D6">Price $3,500</text>
+          <text x="16" y="64" font-family="JetBrains Mono, monospace" font-size="10" fill="#A8B3D6">Days 21</text>
+          <text x="16" y="90" font-family="Plus Jakarta Sans, sans-serif" font-size="10" fill="#D4F53C">✓ Send proposal →</text>
+
+        <g transform="translate(500,600)" data-js="hero-timeline">
+          <line x1="0" y1="0" x2="240" y2="0" stroke="#A8B3D6" stroke-width="2" opacity="0.35"/>
+          <circle cx="0" cy="0" r="8" fill="#D4F53C" class="hero-node" style="animation-delay:0s"/>
+          <circle cx="60" cy="0" r="8" fill="#D4F53C" class="hero-node" style="animation-delay:0.9s"/>
+          <circle cx="120" cy="0" r="8" fill="#D4F53C" class="hero-node" style="animation-delay:1.8s"/>
+          <circle cx="180" cy="0" r="8" fill="#D4F53C" class="hero-node" style="animation-delay:2.7s"/>
+          <circle cx="240" cy="0" r="8" fill="#D4F53C" class="hero-node" style="animation-delay:3.6s"/>
+        </g>
+        <g transform="translate(1120,480)" opacity="0.6">
+          <circle r="24" fill="#D4F53C"/>
+          <path d="M -8 0 L -2 6 L 10 -8" stroke="#0B0F14" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </g>
+        <g transform="translate(880,620)" opacity="0.5">
+          <rect width="180" height="30" rx="15" fill="#0B0F14" stroke="#D4F53C" stroke-width="1"/>
+          <text x="16" y="20" font-family="JetBrains Mono, monospace" font-size="10" fill="#D4F53C">Simulated payment ✓</text>
+        </g>
+      </svg>
+    </div>
+    <div class="hero-content">
+      <div class="hero-quote">
+        <p class="eyebrow">Freelance Project &amp; Milestone Management</p>
+        <h1 class="hero-headline">Great work deserves a clear path from handshake to payday<span class="dot-lime">.</span></h1>
+      </div>
+      <div class="hero-options">
+        <a href="#/signup?role=freelancer" class="option-card">
+          <span class="option-label">I am a Freelancer</span>
+          <span class="option-sub">Find projects, send proposals, get paid per milestone.</span>
+          <span class="option-arrow" aria-hidden="true">→</span>
+        </a>
+        <a href="#/signup?role=client" class="option-card">
+          <span class="option-label">I am Hiring</span>
+          <span class="option-sub">Publish a project, pick a freelancer, approve each milestone.</span>
+          <span class="option-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+      <p class="hero-login">Already have an account? <a href="#/login">Log in</a></p>
+    </div>
+    <div class="hero-gradient-strip" aria-hidden="true"></div>
+  </section>
+
+  <div class="landing-light">
+    <section id="how" class="section how-it-works reveal">
+      <header class="section-head">
+        <span class="mono-label">/01 — Process</span>
+        <h2 class="section-title">How it works</h2>
+      </header>
+      <ol class="steps">
+        <li class="step"><span class="step-num">01</span><h3>Publish</h3><p>Clients post a clear brief with budget, deadline and category.</p></li>
+        <li class="step"><span class="step-num">02</span><h3>Propose</h3><p>Freelancers pitch price, timeline, cover letter and resume.</p></li>
+        <li class="step"><span class="step-num">03</span><h3>Milestones</h3><p>Accepted projects are split into clear, payable milestones.</p></li>
+        <li class="step"><span class="step-num">04</span><h3>Approve &amp; Pay</h3><p>Clients approve deliverables — payment status flips to Released (simulated).</p></li>
+      </ol>
+    </section>
+
+    <section class="section split-features reveal">
+      <div class="feature-col" id="freelancers">
+        <span class="mono-label">/02 — For Freelancers</span>
+        <h2 class="section-title">Build a real record.</h2>
+        <ul class="feature-rows">
+          <li>Send proposals with price and timeline</li>
+          <li>Upload a resume, keep a public profile</li>
+          <li>Submit deliverables per milestone</li>
+          <li>See earnings history with simulated status</li>
+        </ul>
+      </div>
+      <div class="feature-col" id="clients">
+        <span class="mono-label">/03 — For Clients</span>
+        <h2 class="section-title">Hire with structure.</h2>
+        <ul class="feature-rows">
+          <li>Publish a project and review proposals</li>
+          <li>Accept one, reject the rest with one click</li>
+          <li>Define milestones inside your budget</li>
+          <li>Approve, reject with a reason, or resubmit</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section milestone-preview reveal">
+      <header class="section-head">
+        <span class="mono-label">/04 — Milestones</span>
+        <h2 class="section-title">A visible timeline of work.</h2>
+      </header>
+      <ol class="ms-demo">
+        <li class="ms-node done"><span class="ms-dot" aria-hidden="true"></span><div><b>Discovery</b><small>Approved</small></div></li>
+        <li class="ms-node submitted"><span class="ms-dot" aria-hidden="true"></span><div><b>Logo concepts</b><small>Submitted</small></div></li>
+        <li class="ms-node pending"><span class="ms-dot" aria-hidden="true"></span><div><b>Brand guide</b><small>Pending</small></div></li>
+        <li class="ms-node rejected"><span class="ms-dot" aria-hidden="true"></span><div><b>Revision</b><small>Rejected</small></div></li>
+        <li class="ms-node locked"><span class="ms-dot" aria-hidden="true"></span><div><b>Final handoff</b><small>Locked</small></div></li>
+      </ol>
+    </section>
+
+    <section class="section contracts-section reveal" id="contracts">
+      <header class="section-head">
+        <span class="mono-label">/05 — Contracts</span>
+        <h2 class="section-title">Sign once. Both sides see the same record.</h2>
+      </header>
+      <div class="contract-demo">
+        <div class="contract-card">
+          <div class="contract-line"><span class="mono-label">Contract FF-001</span><span class="tag tag-pending">Draft</span></div>
+          <h3>Brand Identity Package</h3>
+          <p>Logo, palette, brand guide — $2,400 total, 3 milestones.</p>
+          <div class="contract-sigs">
+            <div><small>Client</small><b>Priya Sharma</b></div>
+            <div><small>Freelancer</small><b>Shuvam Chatterjee</b></div>
+          </div>
+          <button type="button" class="btn btn-primary" disabled>Download PDF (Demo)</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section payments-note reveal">
+      <div class="note-card">
+        <span class="mono-label">/06 — Payments</span>
+        <h2>No real money. Payment status is simulated.</h2>
+        <p>FreelanceFlow records the status of every milestone payment — Unpaid, then Released on approval. There is no gateway, no card, no currency transfer.</p>
+      </div>
+    </section>
+
+    <section class="section stats-section reveal">
+      <header class="section-head">
+        <span class="mono-label">/07 — By the numbers</span>
+        <h2 class="section-title">Live from the demo.</h2>
+      </header>
+      <div class="stats">
+        <div class="stat-card"><div class="stat-num" data-count data-count-value="0">0</div><small>Projects published</small></div>
+        <div class="stat-card"><div class="stat-num" data-count data-count-value="0">0</div><small>Freelancers</small></div>
+        <div class="stat-card"><div class="stat-num" data-count data-count-value="0">0</div><small>Milestones approved</small></div>
+      </div>
+    </section>
+
+    <section class="section marquee-section reveal" aria-label="Project categories">
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span>Web Development</span><span>UI/UX Design</span><span>Content Writing</span>
+          <span>Digital Marketing</span><span>Mobile App</span><span>Data Entry</span>
+          <span>Web Development</span><span>UI/UX Design</span><span>Content Writing</span>
+          <span>Digital Marketing</span><span>Mobile App</span><span>Data Entry</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section top-talent reveal" data-js="top-freelancers">
+      <header class="section-head">
+        <span class="mono-label">/08 — Top talent</span>
+        <h2 class="section-title">Meet our freelancers.</h2>
+      </header>
+      <div class="talent-grid" data-js="talent-grid"></div>
+    </section>
+
+    <section class="section testimonials-section reveal">
+      <header class="section-head">
+        <span class="mono-label">/09 — Testimonials</span>
+        <h2 class="section-title">Sample feedback from the demo.</h2>
+      </header>
+      <div class="testimonials">
+        <div class="testimonials-track" tabindex="0" role="region" aria-label="Testimonials">
+          <figure class="testimonial"><blockquote>“I always know which milestone is due next and what’s paid.”</blockquote><figcaption>— Priya S., Client</figcaption></figure>
+          <figure class="testimonial"><blockquote>“The contract PDF saved me three email threads.”</blockquote><figcaption>— Shuvam C., Freelancer</figcaption></figure>
+          <figure class="testimonial"><blockquote>“Rejections with a reason made revisions fast.”</blockquote><figcaption>— Soumyadeep D., Freelancer</figcaption></figure>
+        </div>
+        <div class="testimonials-nav">
+          <button type="button" class="icon-btn" data-js="carousel-prev" aria-label="Previous testimonial">←</button>
+          <button type="button" class="icon-btn" data-js="carousel-next" aria-label="Next testimonial">→</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section faq-section reveal">
+      <header class="section-head">
+        <span class="mono-label">/10 — FAQ</span>
+        <h2 class="section-title">Questions, answered.</h2>
+      </header>
+      <div class="faq-list">
+        <details class="faq-item"><summary>Is there a real payment gateway?</summary><p>No. Payment status is a simulated label for demo purposes. No money moves anywhere.</p></details>
+        <details class="faq-item"><summary>Can I change my role after signup?</summary><p>No. Roles are permanent. Choose carefully on the signup screen.</p></details>
+        <details class="faq-item"><summary>Do I need to upload a resume?</summary><p>It is optional but recommended for freelancers. PDF only, up to 2 MB.</p></details>
+        <details class="faq-item"><summary>How is the contract generated?</summary><p>FreelanceFlow builds a PDF from your project and milestone data once both parties have typed their signature.</p></details>
+      </div>
+    </section>
+
+    <section class="section final-cta reveal">
+      <div class="final-cta-inner">
+        <h2>Ready to make freelance work feel less improvised<span class="dot-lime">.</span></h2>
+        <div class="final-cta-buttons">
+          <a href="#/signup?role=freelancer" class="btn btn-light">I’m a Freelancer</a>
+          <a href="#/signup?role=client" class="btn btn-light">I’m Hiring</a>
+        </div>
+      </div>
+    </section>
+  </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark light">FreelanceFlow<span class="dot-lime">.</span></span>
+        <p>Freelance work, with a clear path to payday.</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="#/" data-scroll="how">How it works</a><a href="#/" data-scroll="contracts">Contracts</a><a href="#/" data-scroll="faq">FAQ</a>
+        <a href="#/login">Log in</a><a href="#/signup">Sign up</a>
+      </nav>
+      <form class="newsletter" data-js="newsletter-form">
+        <label for="nl-email">Newsletter (demo)</label>
+        <div class="newsletter-row">
+          <input type="email" id="nl-email" required autocomplete="email" placeholder="you@example.com" />
+          <button type="submit" class="btn btn-primary">Subscribe</button>
+        </div>
+      </form>
+    </div>
+    <div class="footer-copy">
+      <span>© <span data-js="copyright-year"></span> FreelanceFlow. Simulated payments only.</span>
+    </div>
+  </footer>
+</div>
+
+<!-- ================== AUTH ================== -->
+<div data-js="auth-view" hidden>
+  <div class="auth-shell">
+    <div class="auth-art">
+      <a href="#/" class="auth-back">← Back to home</a>
+      <h1 class="auth-welcome" data-js="auth-welcome">Welcome back<span class="dot-lime">.</span></h1>
+      <p class="auth-sub">A clear path from handshake to payday.</p>
+      <div class="auth-art-svg" aria-hidden="true">
+        <svg viewBox="0 0 400 400" focusable="false">
+          <circle cx="200" cy="200" r="150" fill="#2F5BFF" opacity="0.15"/>
+          <rect x="60" y="100" width="200" height="140" rx="14" fill="#0B0F14" stroke="#2F5BFF"/>
+          <text x="80" y="140" font-family="JetBrains Mono, monospace" font-size="11" fill="#D4F53C">contract.pdf</text>
+          <text x="80" y="160" font-family="JetBrains Mono, monospace" font-size="9" fill="#A8B3D6">milestones: 3</text>
+          <text x="80" y="180" font-family="JetBrains Mono, monospace" font-size="9" fill="#A8B3D6">status: signed</text>
+          <circle cx="320" cy="120" r="26" fill="#D4F53C"/>
+          <path d="M 308 120 L 316 128 L 332 112" stroke="#0B0F14" stroke-width="3" fill="none"/>
+        </svg>
+      </div>
+      <button type="button" data-js="theme-toggle" class="icon-btn auth-theme" aria-label="Toggle theme">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12zm0-2V8a4 4 0 0 1 0 8z"/></svg>
+      </button>
+    </div>
+    <div class="auth-form-wrap">
+      <nav class="auth-tabs" aria-label="Authentication">
+        <a href="#/login" data-js="tab-login" class="auth-tab">Log in</a>
+        <a href="#/signup" data-js="tab-signup" class="auth-tab">Sign up</a>
+      </nav>
+
+      <form data-js="login-form" class="form" novalidate>
+        <h2>Log in</h2>
+        <p class="form-sub">Demo accounts shown below. Try them.</p>
+        <div class="field">
+          <label for="login-email">Email</label>
+          <input id="login-email" data-js="login-email" type="email" autocomplete="email" required />
+        </div>
+        <div class="field">
+          <label for="login-password">Password</label>
+          <div class="input-with-btn">
+            <input id="login-password" data-js="login-password" type="password" autocomplete="current-password" required />
+            <button type="button" data-js="login-eye" class="icon-btn" aria-pressed="false" aria-label="Show password">👁</button>
+          </div>
+        </div>
+        <label class="checkbox"><input data-js="login-keep" type="checkbox" /> Keep me signed in</label>
+        <div class="form-error" data-js="login-error" role="alert"></div>
+        <button class="btn btn-primary btn-block" data-js="login-submit" type="submit">Log in</button>
+        <div class="demo-logins">
+          <p class="mono-label">Demo accounts — password: Demo1234!</p>
+          <button type="button" class="btn btn-ghost" data-js="demo-client-btn">Demo Client (Priya)</button>
+          <button type="button" class="btn btn-ghost" data-js="demo-freelancer-btn">Demo Freelancer (Shuvam)</button>
+        </div>
+      </form>
+
+      <form data-js="signup-form" class="form" novalidate hidden>
+        <h2>Sign up</h2>
+        <div data-js="signup-step-1">
+          <p class="form-sub">Step 1 of 2 — account details</p>
+          <div class="field"><label for="signup-name">Full name</label><input id="signup-name" data-js="signup-name" autocomplete="name" required /></div>
+          <div class="field"><label for="signup-email">Email</label><input id="signup-email" data-js="signup-email" type="email" autocomplete="email" required /></div>
+          <div class="field">
+            <label for="signup-password">Password</label>
+            <div class="input-with-btn">
+              <input id="signup-password" data-js="signup-password" type="password" autocomplete="new-password" required aria-describedby="pw-rules" />
+              <button type="button" data-js="signup-eye" class="icon-btn" aria-pressed="false" aria-label="Show password">👁</button>
+            </div>
+          </div>
+          <div class="pw-meter" data-js="pw-meter" aria-hidden="true"><div class="pw-meter-bar"></div></div>
+          <span class="pw-meter-label" data-js="pw-meter-label" aria-live="polite">Strength: —</span>
+          <ul class="pw-rules" id="pw-rules">
+            <li data-js="pw-req-char">≥ 10 characters</li>
+            <li data-js="pw-req-upper">Uppercase</li>
+            <li data-js="pw-req-lower">Lowercase</li>
+            <li data-js="pw-req-num">Number</li>
+            <li data-js="pw-req-special">Special character</li>
+            <li data-js="pw-req-nomatch">Not containing email or name</li>
+            <li data-js="pw-req-common">Not a common password</li>
+          </ul>
+          <div class="field"><label for="signup-confirm">Confirm password</label><input id="signup-confirm" data-js="signup-confirm" type="password" autocomplete="new-password" required /></div>
+          <span data-js="confirm-match" class="pw-match" aria-live="polite"></span>
+          <span data-js="caps-warning" class="caps-warn" role="status" hidden>Caps Lock is on</span>
+          <label class="checkbox"><input data-js="signup-terms" type="checkbox" required /> I agree to the terms (demo)</label>
+          <button type="button" data-js="signup-next" class="btn btn-primary btn-block">Continue</button>
+        </div>
+        <div data-js="signup-step-2" hidden>
+          <p class="form-sub">Step 2 of 2 — choose your role (permanent)</p>
+          <fieldset class="role-cards">
+            <legend class="sr-only">Choose role</legend>
+            <label class="role-card">
+              <input type="radio" name="role" value="freelancer" data-js="role-freelancer" />
+              <span class="role-inner"><strong>I am a Freelancer</strong><span>Find projects, send proposals, get paid per milestone.</span></span>
+            </label>
+            <label class="role-card">
+              <input type="radio" name="role" value="client" data-js="role-client" />
+              <span class="role-inner"><strong>I am Hiring</strong><span>Publish a project, pick a freelancer, approve each milestone.</span></span>
+            </label>
+          </fieldset>
+          <div class="form-error" data-js="role-error" role="alert"></div>
+          <div class="row">
+            <button type="button" data-js="signup-back" class="btn btn-ghost">Back</button>
+            <button type="submit" data-js="signup-submit" class="btn btn-primary">Create account</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ================== APP ================== -->
+<div data-js="app-view" hidden>
+  <header class="app-header">
+    <a href="#/dashboard" class="brand brand-inline">FreelanceFlow<span class="dot-lime">.</span></a>
+    <nav class="app-tabs" data-js="app-nav-tabs" aria-label="App"></nav>
+    <div class="app-actions">
+      <button type="button" data-js="cmd-open" class="icon-btn" aria-label="Open command palette (Ctrl+K)">⌘K</button>
+      <button type="button" data-js="theme-toggle" class="icon-btn" aria-label="Toggle theme">◐</button>
+      <button type="button" data-js="notif-bell" class="icon-btn notif-bell" aria-label="Notifications" aria-haspopup="true" aria-expanded="false">
+        <span aria-hidden="true">🔔</span><span data-js="notif-count" class="notif-badge" hidden>0</span>
+      </button>
+      <div data-js="notif-dropdown" class="dropdown" hidden>
+        <div class="dropdown-head"><span>Notifications</span><button type="button" data-js="notif-mark-all" class="btn-text">Mark all read</button></div>
+        <ul data-js="notif-list" class="dropdown-list"></ul>
+        <a href="#/notifications" class="dropdown-foot">See all</a>
+      </div>
+      <button type="button" data-js="user-menu-btn" class="avatar-btn" aria-label="Account menu" aria-haspopup="true" aria-expanded="false"><span data-js="app-avatar">?</span></button>
+      <div data-js="user-menu" class="dropdown" hidden>
+        <a href="#/profile" class="dropdown-item">Profile</a>
+        <a href="#/settings" class="dropdown-item">Settings</a>
+        <button type="button" data-js="logout-btn" class="dropdown-item">Log out</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="app-main" id="app-main" tabindex="-1">
+    <div class="view" data-view="dashboard" hidden>
+      <div data-js="app-greeting" class="page-head"></div>
+      <div data-js="dash-client" hidden>
+        <div class="bento">
+          <div class="bento-card bento-lg"><span class="mono-label">Active projects</span><div class="bento-num" data-js="dash-client-active">—</div></div>
+          <div class="bento-card"><span class="mono-label">Awaiting review</span><div class="bento-num" data-js="dash-awaiting">—</div></div>
+          <div class="bento-card"><span class="mono-label">Simulated spend</span><div class="bento-num" data-js="dash-spent">$0</div></div>
+        </div>
+      </div>
+      <div data-js="dash-freelancer" hidden>
+        <div class="bento">
+          <div class="bento-card bento-lg"><span class="mono-label">Active work</span><div class="bento-num" data-js="dash-freelancer-active">—</div></div>
+          <div class="bento-card"><span class="mono-label">Proposals sent</span><div class="bento-num" data-js="dash-proposals">—</div></div>
+          <div class="bento-card"><span class="mono-label">Simulated earnings</span><div class="bento-num" data-js="dash-earned">$0</div></div>
+        </div>
+      </div>
+      <div class="dashboard-lists">
+        <div class="list-card"><h2>Upcoming deadlines</h2><ul data-js="dash-deadlines"><li class="empty">Nothing urgent.</li></ul></div>
+      </div>
+    </div>
+
+    <div class="view" data-view="browse" hidden>
+      <div class="page-head"><h1>Browse projects</h1></div>
+      <div class="filters" role="search">
+        <input data-js="browse-search" type="search" aria-label="Search title or description" placeholder="Search title or description" />
+        <select data-js="browse-category" aria-label="Category">
+          <option value="">All categories</option>
+          <option>Web Development</option><option>UI/UX Design</option><option>Content Writing</option>
+          <option>Digital Marketing</option><option>Mobile App</option><option>Data Entry</option>
+        </select>
+        <input data-js="browse-budget-min" type="number" aria-label="Minimum budget" placeholder="Min $" min="0" />
+        <input data-js="browse-budget-max" type="number" aria-label="Maximum budget" placeholder="Max $" min="0" />
+        <select data-js="browse-sort" aria-label="Sort by">
+          <option value="newest">Newest</option><option value="budget-desc">Budget ↓</option>
+          <option value="budget-asc">Budget ↑</option><option value="deadline">Deadline</option>
+        </select>
+        <button type="button" data-js="browse-page" class="btn btn-ghost" data-page="1" hidden>Next page</button>
+      </div>
+      <div data-js="browse-list" class="card-grid"></div>
+    </div>
+
+    <div class="view" data-view="publish" hidden>
+      <div class="page-head"><h1>Publish a project</h1></div>
+      <form data-js="publish-form" class="form wide">
+        <label>Title <input data-js="publish-title" required /></label>
+        <label>Description <textarea data-js="publish-description" rows="5" required></textarea></label>
+        <label>Category
+          <select data-js="publish-category" required>
+            <option value="">Choose</option><option>Web Development</option><option>UI/UX Design</option>
+            <option>Content Writing</option><option>Digital Marketing</option><option>Mobile App</option><option>Data Entry</option>
+          </select>
+        </label>
+        <label>Skills (comma separated) <input data-js="publish-skills" /></label>
+        <label>Budget (USD) <input data-js="publish-budget" type="number" min="1" required /></label>
+        <label>Deadline <input data-js="publish-deadline" type="date" required /></label>
+        <button data-js="publish-submit" class="btn btn-primary" type="submit">Publish project</button>
+      </form>
+    </div>
+
+    <div class="view" data-view="project" hidden>
+      <div data-js="project-detail"></div>
+    </div>
+
+    <div class="view" data-view="proposals" hidden>
+      <div class="page-head"><h1>My proposals</h1></div>
+      <div data-js="proposals-list" class="card-grid"></div>
+    </div>
+
+    <div class="view" data-view="history" hidden>
+      <div class="page-head"><h1>Project history</h1></div>
+      <div class="filters">
+        <select data-js="history-filter" aria-label="Filter by project"><option value="">All projects</option></select>
+      </div>
+      <div data-js="history-list"></div>
+    </div>
+
+    <div class="view" data-view="profile" hidden>
+      <div class="page-head"><h1>Profile &amp; Resume</h1></div>
+      <form data-js="profile-form" class="form wide">
+        <label>Name <input data-js="profile-name" disabled /></label>
+        <label>Headline <input data-js="profile-headline" /></label>
+        <label>Bio <textarea data-js="profile-bio" rows="4"></textarea></label>
+        <label>Skills <input data-js="profile-skills" /></label>
+        <label>Hourly rate (USD) <input data-js="profile-rate" type="number" min="0" /></label>
+        <label>Portfolio links <input data-js="profile-portfolio" /></label>
+        <label>Avatar (image, ≤1MB) <input data-js="profile-avatar-upload" type="file" accept="image/*" /></label>
+        <label>Resume PDF (≤2MB) <input data-js="profile-resume-upload" type="file" accept="application/pdf" /></label>
+        <button class="btn btn-primary" type="submit">Save profile</button>
+      </form>
+    </div>
+
+    <div class="view" data-view="notifications" hidden>
+      <div class="page-head"><h1>Notifications</h1></div>
+      <div data-js="notif-page-list" class="notif-page"></div>
+    </div>
+
+    <div class="view" data-view="settings" hidden>
+      <div class="page-head"><h1>Settings</h1></div>
+      <form data-js="settings-form" class="form wide">
+        <label>Theme
+          <select data-js="settings-theme-select">
+            <option value="system">System</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </label>
+      </form>
+      <h2 class="subhead">Change password</h2>
+      <form data-js="change-pw-form" class="form wide">
+        <div class="field">
+          <label for="change-pw-current">Current password</label>
+          <input id="change-pw-current" data-js="change-pw-current" type="password" autocomplete="current-password" required />
+        </div>
+        <div class="field">
+          <label for="change-pw-next">New password</label>
+          <div class="input-with-btn">
+            <input id="change-pw-next" data-js="change-pw-next" type="password" autocomplete="new-password" required />
+            <button type="button" data-js="change-pw-eye" class="icon-btn" aria-pressed="false" aria-label="Show password">👁</button>
+          </div>
+        </div>
+        <button data-js="change-pw-submit" class="btn btn-primary" type="submit">Update password</button>
+      </form>
+    </div>
+
+    <div class="view" data-view="notfound" hidden>
+      <div class="page-head"><h1>Page not found</h1><p>The link may be broken.</p></div>
+      <a href="#/dashboard" class="btn btn-primary">Back to dashboard</a>
+    </div>
+  </div>
+</div>
+
+<!-- Command palette -->
+<div data-js="cmd-palette" class="cmd-palette" role="dialog" aria-modal="true" aria-label="Command palette" hidden>
+  <div class="cmd-inner">
+    <input data-js="cmd-input" aria-label="Search pages and projects" placeholder="Search pages, projects…" autocomplete="off" />
+    <ul data-js="cmd-results" class="cmd-results"></ul>
+  </div>
+</div>
+
+<!-- Sign modal -->
+<div data-js="contract-sign-modal" class="modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="sign-title">
+    <h2 id="sign-title">Sign the contract</h2>
+    <p>Type your full account name exactly. This records your signature with a timestamp.</p>
+    <input data-js="contract-sign-name" aria-label="Your full name" placeholder="Your full name" />
+    <label class="checkbox"><input data-js="contract-sign-agree" type="checkbox" /> I agree to the milestone terms above.</label>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-ghost" data-js="contract-sign-cancel">Cancel</button>
+      <button type="button" class="btn btn-primary" data-js="contract-sign-confirm">Sign</button>
+    </div>
+  </div>
+</div>
+
+<!-- Reject reason modal -->
+<div data-js="review-reject-modal" class="modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="rej-title">
+    <h2 id="rej-title">Reject deliverable</h2>
+    <label>Reason (required) <textarea data-js="review-reason" rows="4"></textarea></label>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-ghost" data-js="review-reject-cancel">Cancel</button>
+      <button type="button" class="btn btn-primary" data-js="review-reject-confirm">Reject</button>
+    </div>
+  </div>
+</div>
+</body>
+</html>
